@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+# For possible later use
+#requires = [
+#   "scikit-build-core>=0.9",
+#    "pybind11>=2.11",
+#    "setuptools>=68.0",
+#]
+#build-backend = "scikit_build_core.build"
+
+
+[project]
+name = "Dynex"
+version = "0.1.0"
+description = "Lightweight interactive scientific/engineering simulator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "fastapi[standard]>=0.110",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx",  # FastAPI's TestClient
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# For possible later use
+#[tool.scikit-build]
+# Tells scikit-build-core where your Python package lives
+# wheel.packages = ["src/app"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
