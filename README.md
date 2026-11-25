@@ -28,7 +28,7 @@ Derived quantities:
 - Undamped natural frequency: omega_n = \sqrt{k/m}
 - Damping ratio: zeta = c / (2 / sqrt{km})
 
-Regimes: underdamped (zeta < 1), critically damped (zeta = 1), overdamped (zeta > 1).
+Regimes: under-damped (zeta < 1), critically damped (zeta = 1), over-damped (zeta > 1).
 
 ## Project layout
 
