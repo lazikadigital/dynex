@@ -26,7 +26,7 @@ is integrated in first-order form with state (x, v).
 Derived quantities:
 
 - Undamped natural frequency: omega_n = sqrt{k / m}
-- Damping ratio: zeta = c / (2 / sqrt{km})
+- Damping ratio: zeta = c / (2 * sqrt{km})
 
 Regimes: under-damped (zeta < 1), critically damped (zeta = 1), over-damped (zeta > 1).
 
