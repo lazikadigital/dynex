@@ -19,16 +19,16 @@ The project is designed as a clean learning-to-product path: solid Python numeri
 The second-order system
 
 
-m\ddot{x} + c\dot{x} + kx = F(t)
+m / ddot{x} + c / dot{x} + kx = F(t)
 
 
 is integrated in first-order form with state (x, v).  
 Derived quantities:
 
 - Undamped natural frequency: omega_n = \sqrt{k/m}
-- Damping ratio: zeta = c / (2\sqrt{km})
+- Damping ratio: zeta = c / (2 / sqrt{km})
 
-Regimes: underdamped (\zeta < 1\), critically damped (\zeta = 1\), overdamped (\zeta > 1\).
+Regimes: underdamped (zeta < 1), critically damped (zeta = 1), overdamped (zeta > 1).
 
 ## Project layout
 
