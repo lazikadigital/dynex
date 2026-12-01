@@ -3,9 +3,10 @@ from scipy.integrate import solve_ivp
 from typing import Callable
 from numpy.typing import ArrayLike, NDArray
 from dataclasses import dataclass, field
+import math
 
 
-from app.physics_utils import natural_frequency, damping_ratio
+from app.physics_utils import natural_frequency, damping_ratio, peak_time, overshoot, settling_time
 from .forces_input import step_force
 
 
@@ -14,6 +15,9 @@ class SimulationResult:
     success: bool
     omega_n: float
     zeta: float
+    peak_time: float
+    overshoot: float
+    settling_time: float
     t: list[float] = field(default_factory=list)
     x: list[float] = field(default_factory=list)
     v: list[float] = field(default_factory=list)
@@ -84,6 +88,10 @@ def simulate_free_response(
             success=True,
             omega_n=natural_frequency(m, k),
             zeta=damping_ratio(m, c, k),
+            peak_time=peak_time(sol.t, sol.y[0]),
+            overshoot=overshoot(sol.y[0], sol.y[0][-1]),
+            settling_time=settling_time(
+                sol.t, sol.y[0], band=0.05),
             t=sol.t.tolist(),
             x=sol.y[0].tolist(),
             v=sol.y[1].tolist(),
@@ -93,13 +101,15 @@ def simulate_free_response(
             success=False,
             omega_n=natural_frequency(m, k),
             zeta=damping_ratio(m, c, k),
+            peak_time=0.0,
+            overshoot=0.0,
+            settling_time=math.nan,
             t=sol.t.tolist(),
             x=[],
             v=[],
         )
 
 
-# force_type: "step" | "harmonic" | "impulse" # WHEN I ADD HARMONIC AND IMPULSE FORCES.
 def simulate_forced_response(
     m: float,
     c: float,
@@ -132,6 +142,10 @@ def simulate_forced_response(
             success=True,
             omega_n=natural_frequency(m, k),
             zeta=damping_ratio(m, c, k),
+            peak_time=peak_time(sol.t, sol.y[0]),
+            overshoot=overshoot(sol.y[0], sol.y[0][-1]),
+            settling_time=settling_time(
+                sol.t, sol.y[0], band=0.05, x_final=F0 / k),
             t=sol.t.tolist(),
             x=sol.y[0].tolist(),
             v=sol.y[1].tolist(),
@@ -141,7 +155,13 @@ def simulate_forced_response(
             success=False,
             omega_n=natural_frequency(m, k),
             zeta=damping_ratio(m, c, k),
+            peak_time=0.0,
+            overshoot=0.0,
+            settling_time=math.nan,
             t=sol.t.tolist(),
             x=[],
             v=[],
         )
+
+
+# force_type: "step" | "harmonic" | "impulse" # WHEN I ADD HARMONIC AND IMPULSE FORCES.

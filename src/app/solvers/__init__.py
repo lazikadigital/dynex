@@ -2,7 +2,7 @@
 
 Public API
 ----------
-- free_response_ode
+- free_response_ode,
 - forced_ode,
 - simulate_free_response,
 - simulate_forced_response,
