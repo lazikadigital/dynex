@@ -40,6 +40,9 @@ dynex/
 ├── frontend/          # future React client
 ├── pyproject.toml
 └── README.md
+```
+
+
 
 ## API examples
 
@@ -54,9 +57,11 @@ GET /health
 
 Example response:
 { "status": "Ok" }
+```
 
 ### System properties
 
+```http
 POST /system/properties
 Content-Type: application/json
 {
@@ -70,9 +75,11 @@ Example response:
   "omega_n": 2.0,
   "zeta": 0.125
 }
+```
 
 ### Simulate — free response
 
+```http
 POST /simulate
 Content-Type: application/json
 {
@@ -91,9 +98,11 @@ Content-Type: application/json
 
 Example response:
 Returns time series t, x, v, plus omega_n, zeta, peak_time, overshoot, settling_time, and the echoed applied_force
+```
 
 ### Simulate — step force
 
+```http
 POST /simulate
 Content-Type: application/json
 {
@@ -114,7 +123,7 @@ Content-Type: application/json
 
 Example response: 
 Returns all from above, plus for a unit step, displacement should approach the steady state x_infty = F_0 / k (here 0.25) as t becomes large.
-
+```
 
 ---
 
@@ -122,3 +131,4 @@ Returns all from above, plus for a unit step, displacement should approach the s
 
 ```text
 ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
+```
