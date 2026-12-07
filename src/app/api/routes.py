@@ -51,8 +51,39 @@ async def simulate(request: SimulationRequest) -> SimulationResponse:
             t_start=request.t_start,
             t_end=request.t_end,
             n_points=request.n_points,
+            force_mode="step",
             F0=request.force.F0,
             t_step=request.force.t_step
+        )
+    elif request.force.mode == "harmonic":
+        result = simulate_forced_response(
+            m=request.m,
+            c=request.c,
+            k=request.k,
+            x0=request.x0,
+            v0=request.v0,
+            t_start=request.t_start,
+            t_end=request.t_end,
+            n_points=request.n_points,    
+            force_mode="harmonic",
+            F0=request.force.F0,
+            omega=request.force.omega,
+            phase=request.force.phase,
+        )    
+    elif request.force.mode == "impulse":   
+        result = simulate_forced_response(
+            m=request.m,
+            c=request.c,
+            k=request.k,
+            x0=request.x0,
+            v0=request.v0,
+            t_start=request.t_start,
+            t_end=request.t_end,
+            n_points=request.n_points,    
+            force_mode="impulse",
+            J=request.force.J,
+            t_hit=request.force.t_hit,
+            duration=request.force.duration
         )
     else:
         raise HTTPException(status_code=400, detail="Invalid force mode")
