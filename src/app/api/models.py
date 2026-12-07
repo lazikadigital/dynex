@@ -23,9 +23,26 @@ class StepForce(BaseModel):
     t_step: float = Field(0.0, ge=0.0, description="Time step is applied (s)")
 
 
+class HarmonicForce(BaseModel):
+    mode: Literal["harmonic"] = "harmonic"
+    F0: float = Field(1.0, description="Force amplitude (N)")
+    omega: float = Field(gt=0.0, description="Driving frequency (rad/s)")
+    phase: float = Field(0.0, description="Phase (rad)")
+
+
+class ImpulseForce(BaseModel):
+    mode: Literal["impulse"] = "impulse"
+    J: float = Field(description="Impulse (integrated force) in N·s")
+    t_hit: float = Field(0.0, ge=0.0, description="Pulse start time (s)")
+    duration: float = Field(
+        gt=0.0,
+        description="Pulse width Δt (s); F = J/Δt on the interval",
+    )
+
+
 ForceConfig = Annotated[
-    FreeForce | StepForce,
-    Field(discriminator="mode")
+    FreeForce | StepForce | HarmonicForce | ImpulseForce,
+    Field(discriminator="mode"),
 ]
 
 

@@ -6,7 +6,7 @@ Public API
 - forced_ode,
 - simulate_free_response,
 - simulate_forced_response,
-- step_force
+- step_force, harmonic_force, pulse_force 
 """
 
 from .ode import (
@@ -17,6 +17,8 @@ from .ode import (
 )
 from .forces_input import (
     step_force,
+    harmonic_force,
+    pulse_force,
 )
 
 
@@ -25,5 +27,7 @@ __all__ = [
     "forced_ode",
     "simulate_free_response",
     "simulate_forced_response",
-    "step_force"
+    "step_force",
+    "harmonic_force",
+    "pulse_force"
 ]

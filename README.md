@@ -125,7 +125,76 @@ Example response:
 Returns all from above, plus for a unit step, displacement should approach the steady state x_infty = F_0 / k (here 0.25) as t becomes large.
 ```
 
----
+### Simulate — harmonic force
+
+```http
+POST /simulate
+Content-Type: application/json
+{
+  "m": 1.0,
+  "k": 4.0,
+  "c": 0.5,
+  "x0": 0.0,
+  "v0": 0.0,
+  "t_start": 0.0,
+  "t_end": 20.0,
+  "n_points": 200,
+  "force": {
+    "mode": "harmonic",
+    "F0": 1.0,
+    "omega": 2.0,
+    "phase": 0.0
+  }
+}
+
+Example response: 
+Returns similar from above, with one important note:
+Settling time is defined relative to equilibrium (0). Under ongoing harmonic drive the response typically remains oscillatory, so settling time may be undefined (null/nan).
+```
+
+### Simulate — impulse (finite rectangular pulse)
+
+Dynex models an impulse as a short rectangular force pulse with magnitude
+chosen so that the integrated force equals `J` (N·s):
+
+F(t) = J / duration  for  t in [t_hit, t_hit + duration),  else 0.
+
+When `duration` is much smaller than the natural period 2π/ωₙ, this
+approaches an ideal impulse. After the pulse, the motion is free ring-down
+(metrics use x_final = 0).
+
+```http
+POST /simulate
+Content-Type: application/json
+{
+  "m": 1.0,
+  "k": 4.0,
+  "c": 0.5,
+  "x0": 0.0,
+  "v0": 0.0,
+  "t_start": 0.0,
+  "t_end": 20.0,
+  "n_points": 200,
+  "force": {
+    "mode": "impulse",
+    "J": 1.0,
+    "t_hit": 1.0,
+    "duration": 0.05
+  }
+}
+
+**Note on pulse width:** The rectangular pulse lasts `duration` seconds
+starting at `t_hit`. Choose `n_points` large enough that several samples
+fall inside the pulse (rule of thumb: average step
+`(t_end - t_start) / (n_points - 1)` should be smaller than `duration`,
+ideally several times smaller). Very short pulses still work better with
+finer grids because output is reported on `t_eval`.
+
+Example response: 
+Returns similar from above, with one important note:
+Like in the case of harmonic force, x_final = 0.0 (pulse then free ring-down).
+```
+
 
 ### Optional: `.env.example`
 
