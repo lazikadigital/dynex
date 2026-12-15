@@ -156,5 +156,3 @@ export function MassSpringPage() {
 
 
 
-// FROM HERE: DO SEO, ASK ABOUT MASS-SPRING-SYSTEM ON BACKEND AND DEPLOY!
-// on polishes: route names in browser tabs? routes file? robots.txt? sitemap? 
