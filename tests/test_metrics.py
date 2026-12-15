@@ -21,6 +21,3 @@ def test_settling_time_finds_last_exit():
     ts = settling_time(t, x, band=0.05, x_final=0.0)
     # adjust if your grid/logic differs slightly; assert finite and ordered
     assert ts == pytest.approx(5.0)
-
-
-# pytest tests/test_metrics.py -v - Runs the tests

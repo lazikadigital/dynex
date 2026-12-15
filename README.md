@@ -1,6 +1,6 @@
-# Dynex
+# DynexLab
 
-**Dynex** is a lightweight interactive scientific and engineering simulator.  
+**DynexLab** is a lightweight interactive scientific and engineering simulator.  
 The first model is the classical **mass–spring–damper** system: free and forced response, standard vibration metrics, and a small HTTP API intended for future web / desktop front ends.
 
 The project is designed as a clean learning-to-product path: solid Python numerics first, a FastAPI backend second, optional high-performance C++ kernels later, and a React UI when the API contract is stable.
@@ -154,7 +154,7 @@ Settling time is defined relative to equilibrium (0). Under ongoing harmonic dri
 
 ### Simulate — impulse (finite rectangular pulse)
 
-Dynex models an impulse as a short rectangular force pulse with magnitude
+DynexLab models an impulse as a short rectangular force pulse with magnitude
 chosen so that the integrated force equals `J` (N·s):
 
 F(t) = J / duration  for  t in [t_hit, t_hit + duration),  else 0.
@@ -201,3 +201,9 @@ Like in the case of harmonic force, x_final = 0.0 (pulse then free ring-down).
 ```text
 ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
 ```
+
+# Terminal 1 — API
+uvicorn app.main:app --reload --app-dir src
+
+# Terminal 2 — UI
+cd frontend && npm run dev

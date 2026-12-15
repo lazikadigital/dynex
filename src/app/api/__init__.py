@@ -1,4 +1,4 @@
-"""API for Dynex.
+"""API for DynexLab.
 
 Public API
 ----------

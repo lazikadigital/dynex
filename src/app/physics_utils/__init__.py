@@ -1,4 +1,4 @@
-"""Physics utilities for Dynex.
+"""Physics utilities for DynexLab.
 
 Public API
 ----------

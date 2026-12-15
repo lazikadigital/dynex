@@ -134,5 +134,3 @@ def test_impulse_rejects_non_positive_duration():
             force_mode="impulse",
             J=1.0, t_hit=1.0, duration=0.0,
         )
-
-# pytest tests/test_ode.py -v     - Runs the tests

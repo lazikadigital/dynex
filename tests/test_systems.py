@@ -31,6 +31,3 @@ def test_invalid_damping_raises():
     sys = MassSpringSystem(m=1.0, k=10.0, c=0.1)
     with pytest.raises(ValueError, match="non-negative"):
         sys.c = -0.1
-
-
-# pytest tests/test_systems.py -v - Runs the tests

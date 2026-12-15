@@ -64,13 +64,13 @@ async def simulate(request: SimulationRequest) -> SimulationResponse:
             v0=request.v0,
             t_start=request.t_start,
             t_end=request.t_end,
-            n_points=request.n_points,    
+            n_points=request.n_points,
             force_mode="harmonic",
             F0=request.force.F0,
             omega=request.force.omega,
             phase=request.force.phase,
-        )    
-    elif request.force.mode == "impulse":   
+        )
+    elif request.force.mode == "impulse":
         result = simulate_forced_response(
             m=request.m,
             c=request.c,
@@ -79,7 +79,7 @@ async def simulate(request: SimulationRequest) -> SimulationResponse:
             v0=request.v0,
             t_start=request.t_start,
             t_end=request.t_end,
-            n_points=request.n_points,    
+            n_points=request.n_points,
             force_mode="impulse",
             J=request.force.J,
             t_hit=request.force.t_hit,

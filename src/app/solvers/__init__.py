@@ -1,4 +1,4 @@
-"""Solver functions for Dynex.
+"""Solver functions for DynexLab.
 
 Public API
 ----------

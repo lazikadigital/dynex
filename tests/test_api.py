@@ -69,13 +69,9 @@ def test_impulse_simulate():
             "J": 1.0,
             "t_hit": 1.0,
             "duration": 0.5,
-        }    
+        }
     })
 
     assert response.status_code == 200
     data = response.json()
     assert data["applied_force"]["mode"] == "impulse"
-
-
-
-# pytest tests/test_api.py -v - Runs the tests
