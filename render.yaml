@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dynexlab-api
+    runtime: python
+    plan: 0.5c-512mb
+    buildCommand: pip install -e .
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir src
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://dynexlab.net,https://www.dynexlab.net
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+
+
+
