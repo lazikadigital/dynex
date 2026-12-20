@@ -1,87 +1,99 @@
 # DynexLab
 
-**DynexLab** is a lightweight interactive scientific and engineering simulator.  
-The first model is the classical **mass–spring–damper** system: free and forced response, standard vibration metrics, and a small HTTP API intended for future web / desktop front ends.
+Interactive scientific / engineering simulator.
 
-The project is designed as a clean learning-to-product path: solid Python numerics first, a FastAPI backend second, optional high-performance C++ kernels later, and a React UI when the API contract is stable.
+**Live app:** [https://dynexlab.net](https://dynexlab.net)  
+**API:** [https://api.dynexlab.net](https://api.dynexlab.net) · [OpenAPI docs](https://api.dynexlab.net/docs)  
+**Health:** [https://api.dynexlab.net/health](https://api.dynexlab.net/health)
 
-## Features (v0.1 direction)
+The first experiment is the classical **mass–spring–damper** system: free and forced response, standard vibration metrics, and a small web client that talks only to the HTTP API.
 
-- Mass–spring–damper physics utilities (forces, natural frequency, damping ratio)
-- Numerical integration via SciPy (`solve_ivp`)
-- Performance metrics: peak time, overshoot, settling time
-- FastAPI service with validated request/response models
-- Test suite with `pytest` (unit tests + API tests)
-- Optional C++ library layout for analytical kernels (CMake), not required for the Python path
+## Why this project
 
-## Physical model
+Notebooks are enough to plot $m\ddot{x} + c\dot{x} + kx = F(t)$. DynexLab is practice for **shipping a thin product**:
 
-The second-order system
+- Numerics and metrics in testable Python  
+- Validated JSON API (FastAPI + Pydantic)  
+- React + TypeScript UI  
+- Split deployment (static front end + API service)
 
+## Features (mass–spring)
 
-m / ddot{x} + c / dot{x} + kx = F(t)
+| Area | Detail |
+|------|--------|
+| Physics | $\omega_n = \sqrt{k/m}$, $\zeta = c/(2\sqrt{km})$ |
+| Integration | SciPy `solve_ivp`, state $(x, v)$ |
+| Forcing | Free, step, harmonic, finite rectangular impulse (area $J$) |
+| Metrics | Peak time, overshoot, settling time |
+| API | `GET /health`, `POST /system/properties`, `POST /simulate` |
+| UI | Form validation, light/dark theme, Recharts time series |
+| Quality | `pytest` for physics, solvers, and API |
 
-
-is integrated in first-order form with state (x, v).  
-Derived quantities:
-
-- Undamped natural frequency: omega_n = sqrt(k / m)
-- Damping ratio: zeta = c / (2 * sqrt(km))
-
-Regimes: under-damped (zeta < 1), critically damped (zeta = 1), over-damped (zeta > 1).
-
-## Project layout
+## Architecture
 
 ```text
-dynex/
-├── src/app/           # Python package (API + physics + solvers)
-├── tests/             # pytest
-├── cpp/               # optional C++ numerical core (CMake)
-├── frontend/          # future React client
-├── pyproject.toml
-└── README.md
+Browser (dynexlab.net)
+    │  HTTPS JSON
+    ▼
+FastAPI (api.dynexlab.net)
+    │  Pydantic validate → solvers → metrics
+    ▼
+JSON { t, x, v, omega_n, zeta, ... }
 ```
 
+- physics_utils — pure formulas and metrics (no HTTP)
+- solvers — solve_ivp wrappers and force inputs
+- api — routes and request/response models only
+- frontend/ — Vite + React + TypeScript (Firebase Hosting)
 
+## Tech stack
 
-## API examples
+| Layer | Choices |
+| --- | --- |
+| API | Python 3.10+, FastAPI, Pydantic v2, NumPy, SciPy |
+| UI | React, TypeScript, React Router, Tailwind CSS, Recharts |
+| Hosting | Firebase Hosting (UI), Render (API) |
+| Optional | C++ helpers under cpp/ (not required for the live demo) |
 
-Base URL (local): `http://127.0.0.1:8000`
+## Quick start (local)
 
-Interactive docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+### API
 
-### Health
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 
-```http
-GET /health
+pip install -e ".[dev]"
 
-Example response:
-{ "status": "Ok" }
-```
+# Optional .env for local UI:
+# ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 
-### System properties
+uvicorn app.main:app --reload --app-dir src
 
-```http
-POST /system/properties
-Content-Type: application/json
-{
-  "m": 1.0,
-  "k": 4.0,
-  "c": 0.5
-}
+- API: [127.0.0.1](http://127.0.0.1:8000/)
+- Docs: [127.0.0.1/docs](http://127.0.0.1:8000/docs)
 
-Example response:
-{
-  "omega_n": 2.0,
-  "zeta": 0.125
-}
-```
+### Front end
 
-### Simulate — free response
+cd frontend
+npm install
 
-```http
+# .env or .env.development:
+# VITE_API_BASE_URL=http://127.0.0.1:8000
+
+npm run dev
+
+- UI: [localhost](http://localhost:5173/)
+
+### Tests
+
+pytest
+
+## Example: simulate (free response)
+
 POST /simulate
 Content-Type: application/json
+
 {
   "m": 1.0,
   "k": 4.0,
@@ -91,119 +103,24 @@ Content-Type: application/json
   "t_start": 0.0,
   "t_end": 15.0,
   "n_points": 501,
-  "force": {
-    "mode": "free"
-  }
+  "force": { "mode": "free" }
 }
 
-Example response:
-Returns time series t, x, v, plus omega_n, zeta, peak_time, overshoot, settling_time, and the echoed applied_force
-```
+Other force modes: step (F0, t_step), harmonic (F0, omega, phase), impulse (J, t_hit, duration). See the live OpenAPI docs for full schemas.
 
-### Simulate — step force
+## Project layout
 
-```http
-POST /simulate
-Content-Type: application/json
-{
-  "m": 1.0,
-  "k": 4.0,
-  "c": 0.5,
-  "x0": 0.0,
-  "v0": 0.0,
-  "t_start": 0.0,
-  "t_end": 20.0,
-  "n_points": 501,
-  "force": {
-    "mode": "step",
-    "F0": 1.0,
-    "t_step": 0.0
-  }
-}
+├── src/app/      # FastAPI app, physics, solvers
+├── tests/        # pytest
+├── frontend/     # React client
+├── cpp/          # optional C++ experiments
+├── pyproject.toml
+├── LICENSE
+└── README.md
 
-Example response: 
-Returns all from above, plus for a unit step, displacement should approach the steady state x_infty = F_0 / k (here 0.25) as t becomes large.
-```
+## Design notes
 
-### Simulate — harmonic force
-
-```http
-POST /simulate
-Content-Type: application/json
-{
-  "m": 1.0,
-  "k": 4.0,
-  "c": 0.5,
-  "x0": 0.0,
-  "v0": 0.0,
-  "t_start": 0.0,
-  "t_end": 20.0,
-  "n_points": 200,
-  "force": {
-    "mode": "harmonic",
-    "F0": 1.0,
-    "omega": 2.0,
-    "phase": 0.0
-  }
-}
-
-Example response: 
-Returns similar from above, with one important note:
-Settling time is defined relative to equilibrium (0). Under ongoing harmonic drive the response typically remains oscillatory, so settling time may be undefined (null/nan).
-```
-
-### Simulate — impulse (finite rectangular pulse)
-
-DynexLab models an impulse as a short rectangular force pulse with magnitude
-chosen so that the integrated force equals `J` (N·s):
-
-F(t) = J / duration  for  t in [t_hit, t_hit + duration),  else 0.
-
-When `duration` is much smaller than the natural period 2π/ωₙ, this
-approaches an ideal impulse. After the pulse, the motion is free ring-down
-(metrics use x_final = 0).
-
-```http
-POST /simulate
-Content-Type: application/json
-{
-  "m": 1.0,
-  "k": 4.0,
-  "c": 0.5,
-  "x0": 0.0,
-  "v0": 0.0,
-  "t_start": 0.0,
-  "t_end": 20.0,
-  "n_points": 200,
-  "force": {
-    "mode": "impulse",
-    "J": 1.0,
-    "t_hit": 1.0,
-    "duration": 0.05
-  }
-}
-
-**Note on pulse width:** The rectangular pulse lasts `duration` seconds
-starting at `t_hit`. Choose `n_points` large enough that several samples
-fall inside the pulse (rule of thumb: average step
-`(t_end - t_start) / (n_points - 1)` should be smaller than `duration`,
-ideally several times smaller). Very short pulses still work better with
-finer grids because output is reported on `t_eval`.
-
-Example response: 
-Returns similar from above, with one important note:
-Like in the case of harmonic force, x_final = 0.0 (pulse then free ring-down).
-```
-
-
-### Optional: `.env.example`
-
-```text
-ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
-```
-
-# Terminal 1 — API
-uvicorn app.main:app --reload --app-dir src
-
-# Terminal 2 — UI
-cd frontend && npm run dev
+1. **One source of truth for numerics** — the browser charts API results; it does not re-implement the ODE.
+2. **Discriminated force config** — adding a mode extends the schema without ad hoc flags.
+3. **Env-based CORS and API base URL** — local and production differ only by configuration.
+4. **Metrics depend on mode** — e.g. step uses $x_{\mathrm{final}} = F_0/k$; free/impulse use equilibrium at 0. Under persistent harmonic drive, settling time may be undefined.
