@@ -110,6 +110,7 @@ Other force modes: step (F0, t_step), harmonic (F0, omega, phase), impulse (J, t
 
 ## Project layout
 
+```text
 ├── src/app/      # FastAPI app, physics, solvers
 ├── tests/        # pytest
 ├── frontend/     # React client
@@ -117,6 +118,7 @@ Other force modes: step (F0, t_step), harmonic (F0, omega, phase), impulse (J, t
 ├── pyproject.toml
 ├── LICENSE
 └── README.md
+```
 
 ## Design notes
 
