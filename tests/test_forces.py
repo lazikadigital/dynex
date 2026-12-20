@@ -31,6 +31,3 @@ def test_natural_frequency_rejects_non_positive():
 def test_damping_ratio_rejects_non_positive():
     with pytest.raises(ValueError):
         damping_ratio(1.0, -0.5, 4.0)
-
-
-# pytest tests/test_forces.py -v - Runs the tests

@@ -124,4 +124,3 @@ Other force modes: step (F0, t_step), harmonic (F0, omega, phase), impulse (J, t
 2. **Discriminated force config** — adding a mode extends the schema without ad hoc flags.
 3. **Env-based CORS and API base URL** — local and production differ only by configuration.
 4. **Metrics depend on mode** — e.g. step uses $x_{\mathrm{final}} = F_0/k$; free/impulse use equilibrium at 0. Under persistent harmonic drive, settling time may be undefined.
-
