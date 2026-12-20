@@ -94,6 +94,7 @@ pytest
 POST /simulate
 Content-Type: application/json
 
+```json
 {
   "m": 1.0,
   "k": 4.0,
@@ -105,6 +106,7 @@ Content-Type: application/json
   "n_points": 501,
   "force": { "mode": "free" }
 }
+```
 
 Other force modes: step (F0, t_step), harmonic (F0, omega, phase), impulse (J, t_hit, duration). See the live OpenAPI docs for full schemas.
 
