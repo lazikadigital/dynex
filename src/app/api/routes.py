@@ -1,5 +1,4 @@
-from fastapi import APIRouter
-from fastapi import HTTPException
+from fastapi import APIRouter, HTTPException
 
 from .models import SystemParams, SystemProperties, SimulationRequest, SimulationResponse
 from app.physics_utils import natural_frequency, damping_ratio

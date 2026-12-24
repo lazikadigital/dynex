@@ -9,7 +9,7 @@ load_dotenv()
 raw_origins = os.getenv("ALLOWED_ORIGINS", "")
 
 app = FastAPI(
-    title="Dynex — Mass-Spring Simulator API",
+    title="DynexLab — Mass-Spring Simulator API",
     version="0.1.0",
     description="Interactive scientific simulator backend (mass-spring-damper first).",
 )
@@ -29,7 +29,7 @@ app.include_router(router)
 
 
 def main() -> None:
-    print("I am up and running! Special thanks to Grok!")
+    print("DynexLab version=0.1.0 is up and running.")
 
 
 if __name__ == "__main__":
