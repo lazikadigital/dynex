@@ -1,3 +1,6 @@
+
+[![CI](https://github.com/lazikadigital/dynex/actions/workflows/ci.yml/badge.svg)](https://github.com/lazikadigital/dynex/actions/workflows/ci.yml)
+
 # DynexLab
 
 Interactive scientific / engineering simulator.
