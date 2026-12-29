@@ -5,6 +5,7 @@ on:
     branches: [main, api, ui, ci]   
   pull_request:
     branches: [main, api, ui, ci]
+  workflow_dispatch:  
 
 jobs:
   backend:
