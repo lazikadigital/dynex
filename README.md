@@ -62,20 +62,21 @@ JSON { t, x, v, omega_n, zeta, ... }
 ```bash
 python -m venv .venv
 ```
-# Windows: 
+#### Windows: 
 ```bash
 .venv\Scripts\activate
 ``` 
-# macOS/Linux: source 
+#### macOS/Linux:  
 ```bash
 .venv/bin/activate
 ```
+
 ```bash
 pip install -e ".[dev]"
 ```
 
-# Optional .env for local UI:
-# ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+#### Optional .env for local UI:
+#### ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 
 ```bash
 uvicorn app.main:app --reload --app-dir src
@@ -89,8 +90,8 @@ uvicorn app.main:app --reload --app-dir src
 cd frontend
 npm install
 ```
-# .env or .env.development:
-# VITE_API_BASE_URL=http://127.0.0.1:8000
+#### .env or .env.development:
+#### VITE_API_BASE_URL=http://127.0.0.1:8000
 ```bash
 npm run dev
 ```
