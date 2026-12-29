@@ -4,6 +4,7 @@
 # DynexLab
 
 Interactive scientific / engineering simulator.
+**Version 0.1.0** — mass–spring–damper vertical slice (API, UI, deploy, CI).
 
 **Live app:** [https://dynexlab.net](https://dynexlab.net)  
 **API:** [https://api.dynexlab.net](https://api.dynexlab.net) · [OpenAPI docs](https://api.dynexlab.net/docs)  
